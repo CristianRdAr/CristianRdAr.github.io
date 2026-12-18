@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"
+     role="img" aria-label="Monograma CR de Cristian Rodríguez, tarjeta editorial">
+  <!-- ============================================================
+       monogram-cr.svg — tarjeta inclinada del hero (Bento pastel
+       + revista editorial / neo-brutalismo limpio).
+
+       SUSTITUIR POR FOTO ===============================
+       Este SVG dibuja el monograma "CR" a mano (sin fuentes
+       externas). Para usar una foto real hay dos vías:
+
+       1) RECOMENDADA (GitHub Pages): convertir la foto a
+          JPG/PNG y cambiar el <img> del HTML:
+              <img src="./assets/foto.jpg" alt="Foto de Cristian Rodríguez">
+          No hace falta tocar este archivo.
+
+       2) DENTRO del SVG: borrar el grupo <g> del monograma y la
+          línea de regla/texto, y añadir la etiqueta "image" de
+          SVG apuntando a una imagen embebida en base64 (los SVG
+          cargados vía <img> NO admiten rutas externas), por
+          ejemplo con estos atributos:
+              x=15 y=15 width=760 height=760
+              preserveAspectRatio="xMidYMid slice"
+              href="data:image/jpeg;base64,..."
+          Recortar en círculo/rect redondeado con clip-path.
+       ==================================================== -->
+
+  <!-- GEOMETRÍA (verificada, sin desbordes):
+       - Lienzo 800×800; tarjeta 760×760 en (15,15) rx=44;
+         sombra sólida +10,+10 (775,775 tope) -> margen 15 px en
+         los 4 lados: nada recortado por el viewBox.
+       - Bordes: stroke-width 6.5 ≈ 2.5 px cuando el SVG se
+         renderiza a ~307 px de ancho (800/6.5 = 123 -> 2.5 px).
+       - Sombra: offset 10 unidades ≈ 3.9 px a ese tamaño.
+       - "CR": altura de caja 380 u (y 155..535 tras translate),
+         x 98..691 -> márgenes laterales 83/84 u, holgados.
+       - Texto inferior: 18 car. x (28 x 0.6 + 6) = 410 u
+         < 600 u útiles (regla 175..615): no se corta.
+       - Sin scripts, sin foreignObject, sin eventos, sin
+         importaciones externas de fuentes.
+       ============================================================ -->
+
+  <!-- sombra sólida desplazada 4px 4px (escala de la tarjeta) -->
+  <rect x="25" y="25" width="760" height="760" rx="44" fill="#18181B"/>
+
+  <!-- tarjeta: pastel rosa, borde nítido 2.5px, esquinas redondeadas -->
+  <rect x="15" y="15" width="760" height="760" rx="44"
+        fill="#FFE0EA" stroke="#18181B" stroke-width="6.5"/>
+
+  <!-- destello melocotón/amarillo (acento editorial, esquina superior derecha) -->
+  <path d="M687 85 Q702 110 727 125 Q702 140 687 165 Q672 140 647 125 Q672 110 687 85 Z"
+        fill="#FDE047" stroke="#18181B" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- ===== monograma CR (geometría vectorial, sin tipografías) ===== -->
+  <g transform="translate(37,-45)" fill="#18181B">
+    <!-- C: arco de 260°, centro (250,390) r=145, trazo 88, remates radiales planos -->
+    <path d="M343.2 278.9 A145 145 0 1 0 343.2 501.1"
+          fill="none" stroke="#18181B" stroke-width="88" stroke-linecap="butt"/>
+    <!-- R: astil (390,200,88x380) -->
+    <rect x="390" y="200" width="88" height="380"/>
+    <!-- R: panza con contraforma (fill-rule evenodd) -->
+    <path fill-rule="evenodd"
+          d="M390 200 H530 A117.5 117.5 0 0 1 530 435 H390 Z
+             M390 288 H530 A29.5 29.5 0 0 1 530 347 H390 Z"/>
+    <!-- R: pata diagonal unida a la panza (borde superior y=425) -->
+    <path d="M478 425 H566 L654 580 H566 Z"/>
+  </g>
+
+  <!-- regla editorial + línea de crédito en monoespaciada del sistema -->
+  <line x1="175" y1="585" x2="615" y2="585" stroke="#18181B" stroke-width="5"/>
+  <text x="395" y="640" text-anchor="middle" fill="#18181B"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+        font-size="28" font-weight="700" letter-spacing="6">CRISTIAN RODRÍGUEZ</text>
+</svg>
